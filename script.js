@@ -10,6 +10,12 @@ function escapeHTML(text) {
     return div.innerHTML;
 }
 
+function showError(message) {
+    feedback.innerHTML = '<div class="msg error" role="alert">' +
+        escapeHTML(message) + "</div>";
+    feedback.scrollIntoView({ behavior: "smooth" });
+}
+
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     feedback.innerHTML = "";
@@ -23,22 +29,22 @@ form.addEventListener("submit", function (event) {
     const notes = form.notes.value.trim();
 
     if (!name || !studentNo || !area || !startDate) {
-        alert("Fill in every required field before sending your request.");
+        showError("Fill in every required field before sending your request.");
         return;
     }
 
     if (!/^\d{4}-\d{7}$/.test(studentNo)) {
-        alert("Student number must look like 2025-1234567.");
+        showError("Student number must look like 2025-1234567.");
         return;
     }
 
     if (startDate < today) {
-        alert("Start date cannot be in the past. Pick today or a later date.");
+        showError("Start date cannot be in the past. Pick today or a later date.");
         return;
     }
 
     if (months < 1 || months > 4) {
-        alert("Choose a rental term from 1 to 4 months.");
+        showError("Choose a rental term from 1 to 4 months.");
         return;
     }
 
@@ -64,7 +70,7 @@ form.addEventListener("submit", function (event) {
         "<ul>" +
         "<li>Student number: " + escapeHTML(studentNo) + "</li>" +
         "<li>Floor: " + escapeHTML(area) + "</li>" +
-        "<li>Size: " + size + "</li>" +
+        "<li>Size: " + escapeHTML(size) + "</li>" +
         "<li>Rental: " + start.toLocaleDateString("en-PH", options) + " to " +
         end.toLocaleDateString("en-PH", options) +
         " (" + months + (months === 1 ? " month" : " months") + ")</li>";
@@ -75,6 +81,7 @@ form.addEventListener("submit", function (event) {
 
     html += "</ul></div>";
     feedback.innerHTML = html;
+    feedback.scrollIntoView({ behavior: "smooth" });
 
     form.reset();
 });
