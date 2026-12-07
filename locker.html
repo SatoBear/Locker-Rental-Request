@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Locker Rental</title>
+    <link rel="stylesheet" href="locker.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="doors" aria-hidden="true">
+            <span data-n="101"></span>
+            <span data-n="102"></span>
+            <span data-n="103"></span>
+            <span data-n="104"></span>
+            <span data-n="105"></span>
+        </div>
+        <h1>Locker Rental Request</h1>
+        <p>Heavy books or lab gear?<br>Request a locker. <strong>One locker per student.</strong></p>
+    </header>
+
+    <main>
+        <aside class="rules">
+            <h2>Rental rules</h2>
+            <ol>
+                <li>Use your <abbr title="Student Identification Number">student number</abbr> (7 digits).</li>
+                <li>Choose a rental term of <em>1 to 4 months</em>.</li>
+                <li>Start date cannot be in the past.</li>
+            </ol>
+        </aside>
+
+        <section class="card" aria-labelledby="form-title">
+            <h2 id="form-title">Your request</h2>
+            <form id="locker-form" novalidate>
+                <div class="field">
+                    <label for="name">Full name</label>
+                    <input type="text" id="name" name="name" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="studentNo">Student number</label>
+                    <input type="text" id="studentNo" name="studentNo" inputmode="numeric" placeholder="7 digits"
+                        required>
+                    <small>Example: 2024-1234567</small>
+                </div>
+
+                <div class="field">
+                    <label for="area">Locker floor</label>
+                    <select name="area" id="area" required>
+                        <option value="">Choose a floor</option>
+                        <option>2nd Floor</option>
+                        <option>3rd Floor</option>
+                    </select>
+                </div>
+
+                <fieldset class="field">
+                    <legend>Locker size</legend>
+                    <div class="choices">
+                        <label class="choice"><input type="radio" name="size" value="Small" checked> Small
+                            (books)</label>
+                        <label class="choice"><input type="radio" name="size" value="Large"> Large (lab gear)</label>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="field">
+                        <label for="startDate">Start date</label>
+                        <input type="date" id="startDate" name="startDate" required>
+                    </div>
+                    <div class="field">
+                        <label for="months">Months (1 to 4)</label>
+                        <select name="months" id="months" required>
+                            <option value="">Choose the months</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Additional Request"></textarea>
+                </div>
+
+                <button type="submit">Request locker</button>
+            </form>
+        </section>
+
+        <section id="feedback" class="feedback" role="status" aria-live="polite"></section>
+
+        <section class="info">
+            <h2>Office schedule</h2>
+            <pre>
+Mon - Fri   8:00 AM - 5:00 PM
+Saturday    8:00 AM - 12:00 PM
+Sunday      Closed
+</pre>
+            <hr>
+            <details>
+                <summary>What happens after I submit?</summary>
+                <p>The Locker Office will check your request and assign you a locker number. Bring your school ID when
+                    you pick up the key.</p>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <address>
+            Locker Office, Student Affairs<br>
+            Open <time datetime="08:00">8 AM</time> to <time datetime="17:00">5 PM</time>
+        </address>
+    </footer>
+
+    <script src="locker.js"></script>
+</body>
+
+</html>
